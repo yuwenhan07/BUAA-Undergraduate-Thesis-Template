@@ -1,0 +1,135 @@
+% !Mode:: "TeX:UTF-8"
+\documentclass[UTF8,zihao=-4,fontset=none]{ctexart}
+
+\usepackage[a4paper,top=2.6cm,bottom=2.4cm,left=2.8cm,right=2.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{arydshln}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{gbt7714}
+
+\citestyle{numerical}
+
+\setmainfont[
+  Path=../Final-Report/font/,
+  BoldFont=TimesNewRoman.ttf,
+  ItalicFont=TimesNewRoman.ttf,
+  SlantedFont=TimesNewRoman.ttf
+]{TimesNewRoman.ttf}
+\setCJKmainfont[Path=../Final-Report/font/,AutoFakeBold=true]{SimSun.ttc}
+\setCJKsansfont[Path=../Final-Report/font/,AutoFakeBold=true]{SimHei.ttf}
+\setCJKfamilyfont{song}[Path=../Final-Report/font/,AutoFakeBold=true]{SimSun.ttc}
+\setCJKfamilyfont{hei}[Path=../Final-Report/font/,AutoFakeBold=true]{SimHei.ttf}
+\setCJKfamilyfont{kai}[Path=../Final-Report/font/]{STKaiti.TTF}
+\definecolor{headergray}{gray}{0.45}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black
+}
+
+\linespread{1.45}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{48pt}
+\setlength{\dashlinedash}{3pt}
+\setlength{\dashlinegap}{2pt}
+\setlength{\arrayrulewidth}{0.45pt}
+\renewcommand{\contentsname}{\makebox[\textwidth][c]{目录}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttoctitlefont}{\CJKfamily{hei}\zihao{3}\bfseries}
+\renewcommand{\cftaftertoctitle}{}
+
+\titleformat{\section}
+  {\CJKfamily{hei}\zihao{3}\bfseries}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\CJKfamily{hei}\zihao{-4}\bfseries}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.8em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.4em}
+
+\newcommand{\reportType}{开题报告}
+\newcommand{\placeholder}[1]{\textcolor{black}{#1}}
+\newcommand{\coverlabel}[1]{\CJKfamily{hei}\bfseries\zihao{3}\makebox[3.0cm][c]{#1}}
+\newcommand{\coverlabelmajor}{专\hfil 业\hfil 名\hfil 称}
+\newcommand{\coverlabelstudent}{学\hfil 生\hfil 姓\hfil 名}
+\newcommand{\coverlabelid}{学\hfil\hfil 号}
+\newcommand{\coverlabeladvisor}{指\hfil 导\hfil 教\hfil 师}
+\newcommand{\covervalue}[1]{\CJKfamily{hei}\bfseries\zihao{3}#1}
+\newcommand{\infofield}[2]{%
+  \coverlabel{#1} & \covervalue{#2}\\ \hdashline
+}
+
+\fancypagestyle{reportstyle}{
+  \fancyhf{}
+  \fancyhead[L]{\includegraphics[height=1.15cm]{figure/buaamark.pdf}}
+  \fancyhead[C]{\textcolor{headergray}{\CJKfamily{hei}\zihao{4}\bfseries 北京航空航天大学毕业设计（\reportType）}}
+  \fancyhead[R]{\textcolor{headergray}{\CJKfamily{hei}\zihao{4} 第~\thepage~页}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{headergray}\leaders\hrule height \headrulewidth\hfill}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\input{data/info}
+
+\newcommand{\makereportcover}{%
+  \begin{titlepage}
+    \centering
+    \vspace*{0.8cm}
+    \includegraphics[width=0.18\textwidth]{figure/buaamark.pdf}\par
+    \vspace{0.5cm}
+    \includegraphics[width=0.58\textwidth]{figure/buaaname_ch.pdf}\par
+    \vspace{1.3cm}
+    {\CJKfamily{hei}\zihao{-0} 毕业设计（\reportType）\par}
+    \vspace{1.45cm}
+    \begin{minipage}{0.9\textwidth}
+      \centering
+      {\CJKfamily{hei}\zihao{2}\bfseries \reportTitle\par}
+    \end{minipage}
+    \par
+    \vspace{3cm}
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{:>{\centering\arraybackslash}m{3.4cm}:>{\centering\arraybackslash}m{9.0cm}:}
+      \hdashline
+      \infofield{院（系）名称}{\schoolName}
+      \infofield{\coverlabelmajor}{\majorName}
+      \infofield{\coverlabelstudent}{\studentName}
+      \infofield{\coverlabelid}{\studentID}
+      \infofield{\coverlabeladvisor}{\advisorName}
+    \end{tabular}
+    \vfill
+    {\zihao{3}\reportDate\par}
+    \vspace*{2.0cm}
+  \end{titlepage}
+}
+
+\begin{document}
+
+\makereportcover
+
+\pagestyle{empty}
+\tableofcontents
+\thispagestyle{empty}
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{reportstyle}
+
+\input{data/content}
+\input{data/reference}
+\input{data/instructions}
+
+\end{document}
