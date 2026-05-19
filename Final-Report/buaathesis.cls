@@ -986,7 +986,7 @@ The LaTeX template for thesis of BUAA]
     \ifbuaa@bachelor
         \noindent
     \fi
-    {\heiti\zihao{-4} 关键词：}\heiti\buaa@ckeyword
+    {\heiti\zihao{4} 关键词：}{\songti\zihao{-4}\buaa@ckeyword}
 }
 
 % 英文摘要
@@ -1034,7 +1034,7 @@ The LaTeX template for thesis of BUAA]
     \ifbuaa@bachelor
         \noindent
     \fi
-    {\bf\zihao{-4} Key words: }\buaa@ekeyword
+    {\bf\zihao{4} Key words: }{\zihao{-4}\buaa@ekeyword}
 }
 
 %%%%%%%%%% announce %%%%%%%%%%
@@ -1153,7 +1153,7 @@ The LaTeX template for thesis of BUAA]
         }
         {
             \renewcommand{\CJKglue}{\hskip 1.2pt}
-            \centerline{本科生毕业设计（论文）任务书}
+            \centerline{\bfseries 本科生毕业设计（论文）任务书}
         }
     }
     {
@@ -1209,47 +1209,6 @@ The LaTeX template for thesis of BUAA]
     }
     \parindent=2\ccwd
     \linespread{1.5}
-}
-
-%%%%%%%%%% nominate %%%%%%%%%%
-% 研究生提名页
-
-\newcommand{\timingye}{%
-    \clearemptydoublepage
-    \thispagestyle{empty}
-    \begin{flushleft}
-        {\zihao{5}\heiti\bfseries
-        中图分类号：\buaa@category\\
-        论\,\,文\,\,编\,\,号：\buaa@thesisID\\}
-    \end{flushleft}
-    \begin{center}
-        \vskip 130bp
-        {\zihao{-2}\heiti{\ziju{1.3}\buaa@degreetitle 论文}}
-        \vskip 120bp
-        \begin{minipage}[h]{.85\textwidth}
-            \zihao{-1}\heiti\centering{\buaa@thesistitle}
-        \end{minipage}
-
-        \vskip 130bp
-
-        \begin{spacing}{2.2}
-            {\zihao{-4}\songti
-            \begin{tabular}[b]{llll}
-                \makebox[6em][s]{作者姓名\hfill} & \buaa@thesisauthor& 申请学位级别 & \buaa@appdegree \\
-                指导教师姓名 & \makebox[9em][s]{\buaa@teacher\quad\buaa@subteacher\hfill} & 职\qquad 称 & \buaa@teacherdegree \\
-                \ifbuaa@professional
-                    \makebox[6em][s]{专业名称\hfill} & \buaa@major  &
-                \else
-                    \makebox[6em][s]{学科专业\hfill} & \buaa@major  &
-                \fi
-                \makebox[6em][s]{研究方向\hfill} & \buaa@direction \\
-                \makebox[6em][s]{学习时间自\hfill} &\buaa@thesisbeginyear~~年~~\buaa@thesisbeginmonth~~月~~\buaa@thesisbeginday~~日\qquad &
-                \makebox[6em][s]{\hfill 起至\hfill} & \buaa@thesisendyear~~年~~\buaa@thesisendmonth~~月~~\buaa@thesisendday~~日止\qquad\\
-                论文提交日期 &\buaa@commityear~~年~~\buaa@commitmonth~~月~~\buaa@commitday~~日\qquad & 论文答辩日期& \buaa@defenseyear~~年~~\buaa@defensemonth~~月~~\buaa@defenseday~~日~\qquad\\
-                学位授予单位 & \buaa@university &学位授予日期 &\buaa@awardyear~~年~~\buaa@awardmonth~~月~~\buaa@awardday~~日~\qquad\\
-            \end{tabular}}
-        \end{spacing}
-    \end{center}
 }
 
 %%%%%%%%%% creation and use %%%%%%%%%%
